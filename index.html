@@ -488,7 +488,7 @@ textarea.input { min-height: 90px; resize: vertical; }
                             <b style="color:var(--color-text);font-weight:600">참여 인원</b> &nbsp;1인 (기획, 개발, 배포)<br>
                             <b style="color:var(--color-text);font-weight:600">서비스</b> &nbsp;혼자 식사하는 사용자를 위치, 시간 기준으로 연결하는 모바일 서비스<br>
                             <b style="color:var(--color-text);font-weight:600">트래픽 및 인프라 기준</b> &nbsp;AWS Lightsail 1대(2vCPU / 1.9GB), 동시 접속 300명 가정 / 초당 150건 목표로 설계 및 검증<br>
-                            <b style="color:var(--color-text);font-weight:600">기술 스택</b> &nbsp;Java, Spring Boot, JPA, PostgreSQL, Spring Security, OAuth2, WebSocket, FCM, Docker, k6, Claude Code</p>
+                            <b style="color:var(--color-text);font-weight:600">기술 스택</b> &nbsp;Java, Spring Boot, JPA, PostgreSQL, Spring Security, WebSocket, Docker, k6, Claude Code</p>
                             <ul style="margin:16px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:7px;list-style-type:disc">
                                 <li><b>[성능]</b> 부하 테스트에서 65만 행 전체 정렬과 페이징처리를 위한 <code>COUNT</code> 쿼리가 부하를 주는 것을 확인 → index를 사용해 정렬 기준 교체, COUNT 제거 → <mark>처리량 34배 (150건/초 이상)</mark>, 운영 DB 응답 <mark>1,028ms → 1.4ms</mark></li>
                                 <li><b>[성능]</b> 재사용되던 실행 계획으로 결과가 적은 검색어만 느려짐 → 매번 실행 계획을 새로 세우게 변경(<code>plan_cache_mode=force_custom_plan</code>) → 응답 속도 <mark>227ms → 3ms</mark>만큼 감소</li>
