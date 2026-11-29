@@ -490,7 +490,7 @@ textarea.input { min-height: 90px; resize: vertical; }
                             <b style="color:var(--color-text);font-weight:600">기술 스택</b> &nbsp;Java, Spring Boot, JPA, PostgreSQL, Spring Security, WebSocket, Docker, k6, Claude Code</p>
                             <ul style="margin:16px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:7px;list-style-type:disc">
                                 <li><b>[성능]</b> 부하 테스트에서 65만 행 전체 정렬과 페이징처리를 위한 <code>COUNT</code> 쿼리가 부하를 주는 것을 확인 → index를 사용해 정렬 기준 교체, COUNT 제거 → <mark>처리량 34배 (150건/초 이상)</mark>, 운영 DB 응답 <mark>1,028ms → 1.4ms</mark></li>
-                                <li><b>[성능]</b> 재사용되던 실행 계획으로 결과가 적은 검색어만 느려짐 → 매번 실행 계획을 새로 세우게 변경(<code>plan_cache_mode=force_custom_plan</code>) → 응답 속도 <mark>227ms → 3ms</mark>만큼 감소</li>
+                                <li><b>[성능]</b> 재사용되던 실행 계획으로 결과가 적은 검색어만 느려짐 → 매번 실행 계획을 새로 세우게 변경(<code>plan_cache_mode=force_custom_plan</code>) → 응답 <mark>227ms → 3ms</mark></li>
                                 <li><b>[트랜잭션]</b> 버튼을 빠르게 두 번 누르면 체크인이 중복 생성되어 "1인 1체크인" 규칙을 어기는 문제 → <mark>DB 부분 유니크 인덱스로 강제</mark>하고, 매칭 수락 8단계를 한 트랜잭션으로 묶음 → 중복 생성과 데이터 깨짐 차단</li>
                                 <li><b>[테스트]</b> 일괄 삭제 쿼리가 영속성 컨텍스트를 비워 계정 상태 변경이 반영되지 않던 오류 → 실제 DB 테스트로 버그를 재현해 원인을 찾고 제거</li>
                                 <li><b>[API 설계]</b> 응답 형식을 바꾸면 이미 설치된 앱의 검색 화면이 에러 없이 빈 화면이 되는 구조 → 앱이 읽는 필드는 유지하고 안 쓰는 페이징 필드만 제거 → 앱 업데이트 없이 서버 단독 배포</li>

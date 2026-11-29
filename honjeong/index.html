@@ -377,8 +377,8 @@ section p,section li{orphans:3;widows:3}
 <section style="margin:0 0 9px;padding-top:8px;border-top:1px solid var(--color-divider)">
 <h3 class="pt">버튼을 두 번 누르면 체크인이 두 개 생긴다 — DB 부분 유니크 인덱스</h3>
 <dl class="star">
-<div><dt class="lbl">문제</dt><dd>이 서비스는 &lsquo;지금 혼밥 중인 사람 수&rsquo;를 보여주는 것이 핵심이라, 한 사람의 <strong style="font-weight:600">진행 중 체크인은 1개</strong>여야 숫자가 맞습니다. 그런데 버튼을 빠르게 두 번 누르면 체크인이 두 개 생길 수 있는 문제가 발생 했었습니다.</dd></div>
-<div><dt class="lbl">원인</dt><dd>서비스 코드에서 &ldquo;진행 중 체크인이 있나?&rdquo;를 검사한 뒤 저장하면, 거의 동시에 들어온 두 요청이 각각의 트랜젝션으로 판단해 <strong style="font-weight:600">둘 다 &lsquo;없다&rsquo;로 체크</strong>하고 각각 INSERT합니다.</dd></div>
+<div><dt class="lbl">문제</dt><dd>이 서비스는 &lsquo;지금 혼밥 중인 사람 수&rsquo;를 보여주는 것이 핵심이라, 한 사람의 <strong style="font-weight:600">진행 중 체크인은 1개</strong>여야 숫자가 맞습니다. 그런데 버튼을 빠르게 두 번 누르면 체크인이 두 개 생길 수 있는 문제가 발생했습니다.</dd></div>
+<div><dt class="lbl">원인</dt><dd>서비스 코드에서 &ldquo;진행 중 체크인이 있나?&rdquo;를 검사한 뒤 저장하면, 거의 동시에 들어온 두 요청이 각각의 트랜잭션으로 판단해 <strong style="font-weight:600">둘 다 &lsquo;없다&rsquo;로 체크</strong>하고 각각 INSERT합니다.</dd></div>
 <div><dt class="lbl">해결</dt><dd>규칙을 코드가 아니라 <strong style="font-weight:600">DB 부분 유니크 인덱스</strong>로 강제했습니다. 두 번째 INSERT는 DB가 거절하고, 이 예외를 409 &ldquo;이미 진행 중인 체크인이 있습니다&rdquo;로 바꿔 응답합니다.
 <div class="code">
 <div><span class="k">CREATE UNIQUE INDEX</span> uq_check_ins_current_user <span class="k">ON</span> check_ins(user_id)</div>
@@ -391,8 +391,8 @@ section p,section li{orphans:3;widows:3}
 <section style="margin:0 0 9px;padding-top:8px;border-top:1px solid var(--color-divider)">
 <h3 class="pt">매칭을 나가면 남겨진 사람이 갇힌다 — 트랜잭션</h3>
 <dl class="star">
-<div><dt class="lbl">문제</dt><dd>매칭된 두 사람 중 한 명이 체크아웃 해도 <strong style="font-weight:600">남겨진 사람은 &ldquo;같이 먹는 중&rdquo; 상태에 그대로</strong> 남았고, 알림도 가지 않았습니다.</dd></div>
-<div><dt class="lbl">원인</dt><dd>매칭 체크아웃을 &lsquo;나가는 사람의 상태만 바꾸도록&rsquo; 초기에 개발 했었습니다. 게다가 두 체크인을 잇는 <code>mealRequestId</code>가 상태 변경 중에 <code>null</code>이 되어, 내 상태를 먼저 바꾸면 상대와 대화방을 찾을 수 없었습니다.</dd></div>
+<div><dt class="lbl">문제</dt><dd>매칭된 두 사람 중 한 명이 체크아웃해도 <strong style="font-weight:600">남겨진 사람은 &ldquo;같이 먹는 중&rdquo; 상태에 그대로</strong> 남았고, 알림도 가지 않았습니다.</dd></div>
+<div><dt class="lbl">원인</dt><dd>매칭 체크아웃을 &lsquo;나가는 사람의 상태만 바꾸도록&rsquo; 초기에 개발했습니다. 게다가 두 체크인을 잇는 <code>mealRequestId</code>가 상태 변경 중에 <code>null</code>이 되어, 내 상태를 먼저 바꾸면 상대와 대화방을 찾을 수 없었습니다.</dd></div>
 <div><dt class="lbl">해결</dt><dd>매칭 해제를 <strong style="font-weight:600">두 사람의 체크인과 대화방을 함께 정리하는 한 트랜잭션</strong>으로 다시 정의했습니다. 연결 값을 먼저 꺼내 두고, 남겨진 사람은 모집중으로 되돌린 뒤 대화방을 닫습니다.
 <div class="code">
 <div>Long <span>mrId</span> &#61; mine.getMealRequestId();  <span class="c">// ① 지워지기 전에 꺼내 둔다</span></div>
