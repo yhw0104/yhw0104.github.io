@@ -494,7 +494,6 @@ textarea.input { min-height: 90px; resize: vertical; }
                                 <li><b>[트랜잭션]</b> 버튼을 빠르게 두 번 누르면 체크인이 중복 생성되어 "1인 1체크인" 규칙을 어기는 문제 → <mark>DB 부분 유니크 인덱스로 강제</mark>하고, 매칭 수락 8단계를 한 트랜잭션으로 묶음 → 중복 생성과 데이터 깨짐 차단</li>
                                 <li><b>[테스트]</b> 일괄 삭제 쿼리가 영속성 컨텍스트를 비워 계정 상태 변경이 반영되지 않던 오류 → 실제 DB 테스트로 버그를 재현해 원인을 찾고 제거</li>
                                 <li><b>[API 설계]</b> 응답 형식을 바꾸면 이미 설치된 앱의 검색 화면이 에러 없이 빈 화면이 되는 구조 → 앱이 읽는 필드는 유지하고 안 쓰는 페이징 필드만 제거 → 앱 업데이트 없이 서버 단독 배포</li>
-                                <li><b>[예외 처리]</b> 클라이언트 오류(잘못된 경로, 용량 초과)까지 500으로 응답하던 구조 → 예외 처리기를 나눠 400, 404, 405, 413으로 구분</li>
                                 <li><b>[운영 배포]</b> AWS Lightsail에 Docker Compose(Caddy · Spring Boot · PostgreSQL)로 운영 환경 구축</li>
                             </ul>
                             <p style="margin:16px 0 0;font-size:14px"><a href="https://yhw0104.github.io/honjeong/">프로젝트 포트폴리오</a> &nbsp;·&nbsp; <a href="https://github.com/yhw0104/HonJeong">GitHub 저장소</a> &nbsp;·&nbsp; <a href="https://yhw0104.github.io/loadtest/">부하 테스트 상세</a></p>
